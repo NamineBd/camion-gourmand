@@ -7,20 +7,38 @@ import SectionMenu from "./components/SectionMenu.jsx";
 
 function App() {
   const [vegetarienUniquement, setVegetarienUniquement] = useState(false);
+  const [masquerEpuises, setMasquerEpuises] = useState(false);
 
-  const platsFiltres = vegetarienUniquement
-    ? menu.filter((plat) => plat.vegetarien)
-    : menu;
+  const platsFiltres = menu.filter(
+    (plat) =>
+      (!vegetarienUniquement || plat.vegetarien) &&
+      (!masquerEpuises || !plat.epuise)
+  );
 
   return (
     <main>
       <Entete nom={NOM} slogan={SLOGAN} />
 
-      <button onClick={() => setVegetarienUniquement(!vegetarienUniquement)}>
-        {vegetarienUniquement
-          ? "Voir tout le menu"
-          : "Végétarien uniquement"}
-      </button>
+      <div className="filtres">
+        <button
+          type="button"
+          className={vegetarienUniquement ? "actif" : ""}
+          onClick={() => setVegetarienUniquement((actif) => !actif)}
+        >
+          {vegetarienUniquement
+            ? "Afficher tout le menu"
+            : "Végétarien uniquement"}
+        </button>
+        <button
+          type="button"
+          className={masquerEpuises ? "actif" : ""}
+          onClick={() => setMasquerEpuises((actif) => !actif)}
+        >
+          {masquerEpuises
+            ? "Afficher les plats épuisés"
+            : "Masquer les plats épuisés"}
+        </button>
+      </div>
 
       {CATEGORIES.map(({ id, titre }) => (
         <SectionMenu
