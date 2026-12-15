@@ -65,3 +65,15 @@ button.actif { background: var(--accent); color: #fff; }
 .quantite { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .quantite button { padding: 4px 12px; }
 .quantite .nombre { font-weight: 700; min-width: 20px; text-align: center; }
+
+/* La commande */
+.commande {
+  margin-top: 32px;
+  padding: 16px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--carte);
+}
+.commande ul { padding-left: 20px; }
+.commande li { margin: 6px 0; }
+.commande .total { font-weight: 700; }
