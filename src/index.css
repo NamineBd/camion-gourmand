@@ -18,6 +18,7 @@ h1, h2, h3 { margin: 0 0 8px; }
 h2 { margin-top: 32px; }
 
 /* La barre de filtres */
+.nombre-plats { margin: 16px 0 0; color: var(--doux); font-weight: 600; }
 .filtres { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 button {
   font: inherit;
