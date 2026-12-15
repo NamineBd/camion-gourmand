@@ -8,11 +8,18 @@ import SectionMenu from "./components/SectionMenu.jsx";
 function App() {
   const [vegetarienUniquement, setVegetarienUniquement] = useState(false);
   const [masquerEpuises, setMasquerEpuises] = useState(false);
+  const [recherche, setRecherche] = useState("");
+
+  const texteRecherche = recherche.trim().toLowerCase();
 
   const platsFiltres = menu.filter(
     (plat) =>
       (!vegetarienUniquement || plat.vegetarien) &&
-      (!masquerEpuises || !plat.epuise)
+      (!masquerEpuises || !plat.epuise) &&
+      (
+        plat.nom.toLowerCase().includes(texteRecherche) ||
+        plat.description.toLowerCase().includes(texteRecherche)
+      )
   );
 
   return (
@@ -20,6 +27,13 @@ function App() {
       <Entete nom={NOM} slogan={SLOGAN} />
 
       <div className="filtres">
+        <input
+          type="text"
+          placeholder="Rechercher un plat..."
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+        />
+
         <button
           type="button"
           className={vegetarienUniquement ? "actif" : ""}
@@ -29,6 +43,7 @@ function App() {
             ? "Afficher tout le menu"
             : "Végétarien uniquement"}
         </button>
+
         <button
           type="button"
           className={masquerEpuises ? "actif" : ""}
@@ -40,13 +55,27 @@ function App() {
         </button>
       </div>
 
-      {CATEGORIES.map(({ id, titre }) => (
-        <SectionMenu
-          key={id}
-          titre={titre}
-          plats={platsFiltres.filter((plat) => plat.categorie === id)}
-        />
-      ))}
+      {platsFiltres.length === 0 ? (
+        <p>Aucun plat ne correspond à votre recherche.</p>
+      ) : (
+        CATEGORIES.map(({ id, titre }) => {
+          const platsCategorie = platsFiltres.filter(
+            (plat) => plat.categorie === id
+          );
+
+          if (platsCategorie.length === 0) {
+            return null;
+          }
+
+          return (
+            <SectionMenu
+              key={id}
+              titre={titre}
+              plats={platsCategorie}
+            />
+          );
+        })
+      )}
     </main>
   );
 }
