@@ -1,0 +1,67 @@
+/* Styles fournis : vous pouvez les modifier et en ajouter. */
+:root {
+  --encre: #1f1a17;
+  --doux: #6b625b;
+  --fond: #faf5ee;
+  --carte: #fffdf9;
+  --bord: #e6dccd;
+  --accent: #d9480f;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#root { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+h1, h2, h3 { margin: 0 0 8px; }
+h2 { margin-top: 32px; }
+
+/* La barre de filtres */
+.filtres { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--carte);
+  color: var(--accent);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+button.actif { background: var(--accent); color: #fff; }
+
+/* Une grille de cartes */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Une carte de plat */
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  padding: 16px;
+}
+.carte .description { color: var(--doux); font-size: 14px; margin: 4px 0 8px; }
+.carte .prix { font-weight: 700; color: var(--accent); }
+.carte.epuise { opacity: 0.5; }
+
+/* Les badges */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+.badge-vege { background: #d8f0dc; color: #1e6b2f; }
+.badge-epuise { background: #f6dada; color: #8a1f1f; }
+
+/* Le choix de la quantité */
+.quantite { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.quantite button { padding: 4px 12px; }
+.quantite .nombre { font-weight: 700; min-width: 20px; text-align: center; }
