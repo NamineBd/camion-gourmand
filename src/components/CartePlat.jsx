@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { formaterPrix } from "../utils/menu.js";
 
-function CartePlat({ plat }) {
+function CartePlat({ plat, quantite, modifierQuantite }) {
   const { nom, description, prix, vegetarien, epuise } = plat;
-  const [quantite, setQuantite] = useState(0);
 
   return (
     <article className={epuise ? "carte epuise" : "carte"}>
@@ -19,7 +17,7 @@ function CartePlat({ plat }) {
           type="button"
           aria-label={`Retirer une quantité de ${nom}`}
           disabled={quantite === 0}
-          onClick={() => setQuantite((valeur) => Math.max(0, valeur - 1))}
+          onClick={() => modifierQuantite(plat.id, -1)}
         >
           -
         </button>
@@ -28,7 +26,7 @@ function CartePlat({ plat }) {
           type="button"
           aria-label={`Ajouter une quantité de ${nom}`}
           disabled={epuise}
-          onClick={() => setQuantite((valeur) => valeur + 1)}
+          onClick={() => modifierQuantite(plat.id, 1)}
         >
           +
         </button>
