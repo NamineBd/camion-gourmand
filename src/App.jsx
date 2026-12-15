@@ -10,6 +10,13 @@ function App() {
   const [masquerEpuises, setMasquerEpuises] = useState(false);
   const [quantites, setQuantites] = useState({});
   const [recherche, setRecherche] = useState("");
+  const [ordreTri, setOrdreTri] = useState(0);
+
+  const modesTri = [
+    "Ordre de la carte",
+    "Prix croissant",
+    "Prix décroissant",
+  ];
 
   const texteRecherche = recherche.trim().toLowerCase();
 
@@ -30,7 +37,10 @@ function App() {
     }));
   };
 
-  const platsChoisis = menu.filter((plat) => (quantites[plat.id] || 0) > 0);
+  const platsChoisis = menu.filter(
+    (plat) => (quantites[plat.id] || 0) > 0
+  );
+
   const total = platsChoisis.reduce(
     (somme, plat) => somme + plat.prix * quantites[plat.id],
     0
@@ -69,20 +79,54 @@ function App() {
             ? "Afficher les plats épuisés"
             : "Masquer les plats épuisés"}
         </button>
+
+        <button
+          type="button"
+          onClick={() => setOrdreTri((ordre) => (ordre + 1) % 3)}
+        >
+          {modesTri[ordreTri]}
+        </button>
       </div>
 
-      {CATEGORIES.map(({ id, titre }) => (
-        <SectionMenu
-          key={id}
-          titre={titre}
-          plats={platsFiltres.filter((plat) => plat.categorie === id)}
-          quantites={quantites}
-          modifierQuantite={modifierQuantite}
-        />
-      ))}
+      {platsFiltres.length === 0 ? (
+        <p>Aucun plat ne correspond à votre recherche.</p>
+      ) : (
+        CATEGORIES.map(({ id, titre }) => {
+          const platsCategorie = platsFiltres.filter(
+            (plat) => plat.categorie === id
+          );
+
+          const platsTries = [...platsCategorie].sort((a, b) => {
+            if (ordreTri === 1) {
+              return a.prix - b.prix;
+            }
+
+            if (ordreTri === 2) {
+              return b.prix - a.prix;
+            }
+
+            return 0;
+          });
+
+          if (platsTries.length === 0) {
+            return null;
+          }
+
+          return (
+            <SectionMenu
+              key={id}
+              titre={titre}
+              plats={platsTries}
+              quantites={quantites}
+              modifierQuantite={modifierQuantite}
+            />
+          );
+        })
+      )}
 
       <section className="commande">
         <h2>Ma commande</h2>
+
         {platsChoisis.length === 0 ? (
           <p>Aucun plat choisi.</p>
         ) : (
@@ -90,12 +134,16 @@ function App() {
             <ul>
               {platsChoisis.map((plat) => (
                 <li key={plat.id}>
-                  {plat.nom} x{quantites[plat.id]} - {" "}
+                  {plat.nom} x{quantites[plat.id]} -{" "}
                   {formaterPrix(plat.prix * quantites[plat.id])}
                 </li>
               ))}
             </ul>
-            <p className="total">Total : {formaterPrix(total)}</p>
+
+            <p className="total">
+              Total : {formaterPrix(total)}
+            </p>
+
             <button type="button" onClick={viderCommande}>
               Tout vider
             </button>
