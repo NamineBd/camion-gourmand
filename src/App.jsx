@@ -41,6 +41,7 @@ function App() {
   return (
     <main>
       <Entete nom={NOM} slogan={SLOGAN} />
+      <p className="nombre-plats">{platsFiltres.length} plat(s) affiché(s)</p>
 
       <div className="filtres">
         <input
