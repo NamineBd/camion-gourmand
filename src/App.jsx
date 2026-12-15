@@ -102,27 +102,6 @@ function App() {
           </>
         )}
       </section>
-      {platsFiltres.length === 0 ? (
-        <p>Aucun plat ne correspond à votre recherche.</p>
-      ) : (
-        CATEGORIES.map(({ id, titre }) => {
-          const platsCategorie = platsFiltres.filter(
-            (plat) => plat.categorie === id
-          );
-
-          if (platsCategorie.length === 0) {
-            return null;
-          }
-
-          return (
-            <SectionMenu
-              key={id}
-              titre={titre}
-              plats={platsCategorie}
-            />
-          );
-        })
-      )}
     </main>
   );
 }
